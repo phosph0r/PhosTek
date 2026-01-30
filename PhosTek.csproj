@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>12</LangVersion>
+    <RootNamespace>PhosTek</RootNamespace>
+    <AssemblyName>PhosTek</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- Set this to your Vintage Story install path -->
+    <VintageStoryPath>$(VINTAGE_STORY)</VintageStoryPath>
+    <VintageStoryPath Condition="'$(VintageStoryPath)' == ''">C:\Users\$(USERNAME)\AppData\Roaming\Vintagestory</VintageStoryPath>
+    <VintageStoryDataPath>$(VINTAGE_STORY_DATA)</VintageStoryDataPath>
+    <VintageStoryDataPath Condition="'$(VintageStoryDataPath)' == ''">C:\Users\$(USERNAME)\AppData\Roaming\VintagestoryData</VintageStoryDataPath>
+    <ModOutputPath>$(VintageStoryDataPath)\Mods\PhosTek</ModOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="VintagestoryAPI">
+      <HintPath>$(VintageStoryPath)\VintagestoryAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="VintagestoryLib">
+      <HintPath>$(VintageStoryPath)\VintagestoryLib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="assets\**\*" CopyToOutputDirectory="PreserveNewest" LinkBase="assets" />
+    <None Include="modinfo.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- Copy build output to VS Mods folder -->
+  <Target Name="CopyToMods" AfterTargets="Build">
+    <MakeDir Directories="$(ModOutputPath)" />
+    <ItemGroup>
+      <ModFiles Include="$(OutputPath)\**\*.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ModFiles)" DestinationFolder="$(ModOutputPath)\%(RecursiveDir)" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

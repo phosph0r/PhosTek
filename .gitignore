@@ -1,0 +1,38 @@
+# Build output
+bin/
+obj/
+out/
+
+# IDE files
+.vs/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# Rider
+*.sln.iml
+
+# VS Code
+.vscode/
+
+# JetBrains
+*.iml
+
+# NuGet
+*.nupkg
+packages/
+
+# OS files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Planning docs (private, not for public repo)
+phostek-planning/
+
+# Mod output (built mod gets copied to VS mods folder)
+release/

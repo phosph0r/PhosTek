@@ -1,0 +1,15 @@
+{
+    "type": "code",
+    "modid": "phostek",
+    "name": "PhosTek",
+    "version": "0.1.0",
+    "description": "Phosphor's Technology Mod - A deep, GregTech-inspired technology overhaul for Vintage Story.",
+    "authors": ["Phosphor"],
+    "side": "Universal",
+    "requiredOnClient": true,
+    "requiredOnServer": true,
+    "dependencies": {
+        "game": "",
+        "survival": ""
+    }
+}
